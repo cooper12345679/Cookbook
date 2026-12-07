@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Maker, Portion Scaler & Smart Ingredient Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-container">
+    <header>
+      <h1>Recipe Maker, Portion Scaler & Smart Ingredient Checker</h1>
+      <p>Scale servings, look up ingredient ratios, check your prep photo, and share results.</p>
+    </header>
+
+    <!-- Recipe Selection, Servings, Filters & Share -->
+    <section class="card controls-card">
+      <div class="control-row">
+        <label for="recipe-select">Select Recipe:</label>
+        <select id="recipe-select"></select>
+
+        <div class="serving-controls">
+          <span>Servings:</span>
+          <button type="button" id="decrease-servings">-</button>
+          <input type="number" id="serving-input" value="2" min="1" max="20">
+          <button type="button" id="increase-servings">+</button>
+        </div>
+      </div>
+
+      <div class="control-row secondary-row">
+        <div class="filter-group" id="filter-buttons">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="missing">Missing</button>
+          <button type="button" class="filter-btn" data-filter="have">Have</button>
+        </div>
+
+        <div class="share-group">
+          <button type="button" id="copy-recipe-btn">Copy Recipe</button>
+          <button type="button" id="share-link-btn">Share Link</button>
+        </div>
+      </div>
+      <p id="share-status" class="status-text" aria-live="polite"></p>
+    </section>
+
+    <!-- Search / Add Ingredient with Ratio Lookup -->
+    <section class="card">
+      <h2>Search / Add Ingredient (Ratio Lookup)</h2>
+      <p class="hint">Try typing <strong>cajun seasoning</strong>, <strong>garlic powder</strong>, <strong>paprika</strong>, or any custom item.</p>
+      <div class="input-row">
+        <input type="text" id="ingredient-search" placeholder="e.g. Cajun seasoning">
+        <input type="number" id="ingredient-amount" placeholder="Amt (auto)" step="0.25" min="0">
+        <select id="ingredient-unit">
+          <option value="tsp">tsp</option>
+          <option value="tbsp">tbsp</option>
+          <option value="cup">cup</option>
+          <option value="lb">lb</option>
+          <option value="item">item</option>
+        </select>
+        <button type="button" id="add-ingredient-btn">+ Add / Adjust Ratio</button>
+      </div>
+      <p id="ratio-feedback" class="status-text"></p>
+    </section>
+
+    <!-- Photo & Portion Check -->
+    <section class="card">
+      <h2>Photo & Portion Check</h2>
+      <div class="input-row">
+        <input type="file" id="prep-photo-input" accept="image/*" capture="environment">
+        <button type="button" id="run-check-btn">Run Portion Check</button>
+      </div>
+      <div id="prep-preview-container" class="preview-box hidden">
+        <img id="prep-photo-preview" alt="Uploaded ingredients preview">
+      </div>
+      <div id="portion-report" class="report-box">
+        Upload or take a photo of your ingredients on the table and click <strong>Run Portion Check</strong>.
+      </div>
+    </section>
+
+    <!-- Interactive Ingredient Checklist -->
+    <section class="card">
+      <h2>Ingredient Checklist</h2>
+      <ul id="ingredient-list" class="checklist"></ul>
+    </section>
+
+    <!-- How It Worked Out (Comments & Photo) -->
+    <section class="card">
+      <h2>How It Worked Out (Comments & Photo)</h2>
+      <form id="comment-form" class="comment-form">
+        <input type="text" id="comment-author" placeholder="Your name (optional)">
+        <textarea id="comment-text" rows="2" placeholder="Write how the recipe turned out..." required></textarea>
+        <div class="input-row">
+          <input type="file" id="comment-photo" accept="image/*" capture="environment">
+          <button type="submit">Post Review</button>
+        </div>
+      </form>
+      <div id="comments-list" class="comments-list"></div>
+    </section>
+
+    <!-- Summary Bar -->
+    <footer class="summary-bar" id="summary-bar">
+      0 of 0 ready | Servings: 2
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
